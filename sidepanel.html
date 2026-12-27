@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Edge AI Copilot</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="header">
+    <h3>Edge AI Copilot</h3>
+    <button id="btnSettings" title="Настройки">⚙️</button>
+  </div>
+
+  <!-- Панель настроек -->
+  <div id="settingsPanel" class="settings-panel hidden">
+    <label for="apiUrl">API URL шлюза:</label>
+    <input type="text" id="apiUrl" value="https://api.polza.ai/v1/chat/completions" placeholder="https://api.polza.ai/v1/chat/completions" />
+
+    <label for="apiKey">Личный ключ доступа к ИИ:</label>
+    <input type="password" id="apiKey" value="" placeholder="Вставьте ваш ключ доступа" autocomplete="off" />
+    
+    <label for="modelSelect">Модель LLM:</label>
+    <select id="modelSelect">
+      <option value="anthropic/claude-haiku-4.5">Anthropic: Claude Haiku 4.5</option>
+      <option value="google/gemini-2.5-flash-lite">Google: Gemini 2.5 Flash Lite</option>
+    </select>
+    <button id="btnSaveSettings">Сохранить</button>
+  </div>
+
+  <!-- Кнопки действий -->
+  <div class="actions-grid">
+    <button id="btnAnalyzePage" class="action-btn">📄 Анализ страницы</button>
+    <button id="btnCaptureScreen" class="action-btn">📸 Скриншот</button>
+    <button id="btnFindComments" class="action-btn">💬 Комментарий к посту</button>
+  </div>
+
+  <!-- История диалога -->
+  <div id="chatHistory" class="chat-history"></div>
+
+  <!-- Превью скриншота -->
+  <div id="imagePreviewContainer" class="image-preview hidden">
+    <img id="imagePreview" alt="Скриншот" />
+    <button id="btnRemoveImage">×</button>
+  </div>
+
+  <!-- Ввод запроса -->
+  <div class="input-container">
+    <textarea id="promptInput" placeholder="Задайте вопрос или инструкцию..." rows="2"></textarea>
+    <button id="btnSend">Отправить</button>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
