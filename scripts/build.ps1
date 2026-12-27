@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
-$zip = Join-Path $root 'edge-bokovoy-pomoshnik.zip'
+$zip = Join-Path $root 'gotovy-otvet.zip'
 $required = @('manifest.json', 'background.js', 'content.js', 'sidepanel.html', 'sidepanel.css', 'sidepanel.js')
 
 foreach ($file in $required) {
@@ -26,7 +26,7 @@ if (Test-Path -LiteralPath $zip) {
     Remove-Item -LiteralPath $zip -Force
 }
 
-$stage = Join-Path $env:TEMP ('edge-bokovoy-pomoshnik-' + [guid]::NewGuid().ToString('N'))
+$stage = Join-Path $env:TEMP ('gotovy-otvet-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 
 try {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Edge AI Copilot",
+  "name": "Готовый Ответ",
   "version": "1.0.0",
-  "description": "Персональный AI-ассистент в боковой панели Edge с интеграцией Polza.ai",
+  "description": "Ваш личный ИИ-помощник просто для браузера: ясный ответ по статье, картинке и готовый комментарий к посту",
   "permissions": [
     "sidePanel",
     "activeTab",
@@ -27,6 +27,6 @@
     "default_path": "sidepanel.html"
   },
   "action": {
-    "default_title": "Открыть AI Copilot"
+    "default_title": "Открыть Готовый Ответ"
   }
 }
