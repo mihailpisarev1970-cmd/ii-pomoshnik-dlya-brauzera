@@ -3,10 +3,30 @@
   "name": "Edge AI Copilot",
   "version": "1.0.0",
   "description": "Персональный AI-ассистент в боковой панели Edge с интеграцией Polza.ai",
-  "permissions": ["sidePanel", "activeTab", "scripting", "storage", "tabs"],
-  "host_permissions": ["<all_urls>"],
-  "background": {"service_worker": "background.js"},
-  "content_scripts": [{"matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle"}],
-  "side_panel": {"default_path": "sidepanel.html"},
-  "action": {"default_title": "Открыть AI Copilot"}
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Открыть AI Copilot"
+  }
 }

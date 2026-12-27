@@ -1,0 +1,37 @@
+# Секреты и личные данные — никогда не коммитить
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+secrets.*
+*secret*
+*token*
+credentials*
+google-services.json
+*.keystore
+*.jks
+*.log
+*.bak
+*.tmp
+
+# Локальные настройки и архивы
+config.local.*
+deploy.local.*
+*.zip
+*.7z
+*.rar
+
+# Системные и редакторские файлы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.pyc
+Текстовый документ.txt

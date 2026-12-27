@@ -17,7 +17,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 function detectPostAndComments() {
   const modalBox = document.querySelector('#wk_layer, #wl_post, .wk_view, .LayerPopup');
   const context = modalBox || document;
-  const postSelectors = ['.wl_post_text', '.wall_post_text', '.post_content', '.PostText', 'article', '[role="article"]'];
+
+  const postSelectors = [
+    '.wl_post_text',
+    '.wall_post_text',
+    '.post_content',
+    '.PostText',
+    'article',
+    '[role="article"]'
+  ];
+  
   let mainPostText = '';
   for (const selector of postSelectors) {
     const el = context.querySelector(selector);
@@ -26,10 +35,14 @@ function detectPostAndComments() {
       break;
     }
   }
+
   if (!mainPostText) {
     const h1 = document.querySelector('h1')?.innerText || '';
     const p = document.querySelector('p')?.innerText || '';
     mainPostText = `${h1}\n${p}`.trim();
   }
-  return { post: mainPostText.slice(0, 3000) };
+
+  return {
+    post: mainPostText.slice(0, 3000)
+  };
 }

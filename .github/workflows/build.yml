@@ -1,0 +1,45 @@
+name: Build and release Edge Боковой Помощник
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify no secrets in extension sources
+        run: |
+          if grep -REn 'pza_[A-Za-z0-9_-]{10,}|polza_sk_[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9_-]{20,}' \
+            manifest.json background.js content.js sidepanel.html sidepanel.css sidepanel.js; then
+            echo "ERROR: potential secret found in extension sources"
+            exit 1
+          fi
+
+      - name: Create clean ZIP package
+        run: |
+          zip -q edge-bokovoy-pomoshnik.zip \
+            manifest.json background.js content.js \
+            sidepanel.html sidepanel.css sidepanel.js \
+            README.md INSTALL.md LICENSE .gitignore
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: edge-bokovoy-pomoshnik
+          path: edge-bokovoy-pomoshnik.zip
+
+      - name: Publish release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: edge-bokovoy-pomoshnik.zip
+          generate_release_notes: true
